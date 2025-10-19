@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chúc mừng 20-10</title>
+  <style>
+    :root{--bg:#fff0f6;--accent:#ff4da6;--muted:#6b6b6b}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial}
+    body{background:linear-gradient(180deg,#fff,#fff8fb);display:grid;place-items:center;padding:24px}
+    .card{width:100%;max-width:920px;background:linear-gradient(180deg,#ffffff, #fff6fb);border-radius:18px;box-shadow:0 20px 50px rgba(221,50,120,0.12);overflow:hidden}
+    header{padding:28px 36px;border-bottom:1px solid rgba(0,0,0,0.04);display:flex;align-items:center;gap:16px}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#ffd6e8,#ffb3d6);display:grid;place-items:center;font-weight:700;color:#7a0032}
+    h1{margin:0;font-size:22px;color:var(--accent)}
+    .subtitle{color:var(--muted);font-size:14px}
+
+    main{padding:32px 36px}
+    .greeting{font-size:20px;line-height:1.6;color:#2c0926;text-align:justify}
+    .blossom{margin-top:18px;font-size:14px;color:#6b2a4a;text-align:center}
+
+    .overlay{position:fixed;inset:0;background:rgba(12,6,12,0.48);display:flex;align-items:center;justify-content:center;z-index:60}
+    .passbox{background:linear-gradient(180deg,#fff,#fff6fb);padding:28px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,0.25);width:clamp(300px,40%,420px);text-align:center}
+    .passbox h2{margin:0 0 8px 0;color:#7a0032}
+    .passbox p{margin:0 0 14px 0;color:var(--muted)}
+    input[type=password]{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);font-size:16px}
+    button{margin-top:12px;padding:10px 16px;border-radius:10px;border:0;background:var(--accent);color:white;font-weight:600;cursor:pointer}
+    .hint{margin-top:10px;color:#b04a80;font-size:13px}
+
+    .footer{padding:18px 36px;border-top:1px solid rgba(0,0,0,0.04);display:flex;justify-content:space-between;align-items:center}
+    .credits{color:var(--muted);font-size:13px}
+
+    @media (max-width:520px){.card{border-radius:12px}header{padding:18px}main{padding:20px} .passbox{width:88%}}
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <header>
+      <div class="logo">20•10</div>
+      <div>
+        <h1>Chúc mừng Ngày Phụ nữ Việt Nam 20-10</h1>
+        <div class="subtitle">Một lời chúc ngọt ngào gửi đến những bông hoa xinh đẹp của 11A2</div>
+      </div>
+    </header>
+
+    <main>
+      <div class="greeting" id="contentArea" aria-hidden="true"></div>
+      <div class="blossom" id="extra" aria-hidden="true"></div>
+    </main>
+
+    <div class="footer">
+      <div class="credits">Từ tập thể lớp 11A2 — Gửi yêu thương nhân ngày 20/10</div>
+      <div class="credits">Mật khẩu: <strong>2010</strong></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <form class="passbox" onsubmit="return checkPass(event)">
+      <h2>Xin chào!</h2>
+      <p>Nhập mật khẩu để xem lời chúc đặc biệt</p>
+      <input id="pwd" type="password" placeholder="Nhập mật khẩu" aria-label="Mật khẩu" autocomplete="off" />
+      <button type="submit">Mở lời chúc</button>
+      <div class="hint">Gợi ý: Ngày hôm nay là ngày gì nào? (4 chữ số)</div>
+    </form>
+  </div>
+
+  <script>
+    const SECRET = '2010';
+    const overlay = document.getElementById('overlay');
+    const contentArea = document.getElementById('contentArea');
+    const extra = document.getElementById('extra');
+
+    function showGreeting(){
+      const title = `<h2>Gửi những đóa hồng 11A2 yêu thương,</h2>`;
+      const body = `
+        <p>Nhân dịp 20/10, ngày tôn vinh phái đẹp Việt Nam, tập thể lớp 11A2 xin gửi đến tất cả các bạn nữ những lời chúc yêu thương và chân thành nhất. Chúc các bạn luôn là những cô gái tự tin, dịu dàng mà mạnh mẽ, luôn giữ được nụ cười tươi tắn và trái tim ấm áp trên hành trình trưởng thành của mình.</p>
+        <p>Các bạn là niềm tự hào của lớp; là những bông hoa rực rỡ tô điểm cho 11A2 thêm sắc màu, thêm niềm vui và thêm yêu thương. Cảm ơn các bạn vì đã luôn lan tỏa năng lượng tích cực, đem lại tiếng cười, sự đồng hành và sẻ chia trong từng khoảnh khắc học trò.</p>
+        <p>Mong rằng hôm nay và cả những ngày sau, cuộc sống của các bạn sẽ luôn ngập tràn ánh nắng, niềm tin và hạnh phúc. Dù có đi đến đâu, hãy luôn nhớ rằng các bạn xứng đáng được yêu thương, được trân trọng và được sống thật với chính mình.</p>
+        <p>Chúc cho ước mơ của các bạn sớm trở thành hiện thực, cho đôi mắt luôn long lanh niềm tin, cho trái tim luôn rộn ràng những nhịp yêu thương. Và chúc rằng, dù thời gian có trôi, những ký ức đẹp về 11A2 sẽ mãi là ngọn lửa ấm áp trong tim mỗi người.</p>
+      `;
+      const poem = `<blockquote>"Chúc các bạn mãi là tia nắng sớm mai,<br> Là hương hoa ngọt ngào giữa trời thu trong,<br> Là sắc xuân ấm lòng chúng tớ,<br> Và là niềm vui khiến 11A2 thêm rực rỡ sắc hồng.❤️❤️"</blockquote>`;
+
+      contentArea.innerHTML = title + body + poem;
+      extra.innerHTML = `<small>Với tất cả yêu thương và trân trọng — từ các bạn nam 11A2 🌸</small>`;
+      contentArea.setAttribute('aria-hidden','false');
+      extra.setAttribute('aria-hidden','false');
+    }
+
+    function checkPass(e){
+      e.preventDefault();
+      const v = document.getElementById('pwd').value.trim();
+      if(v === SECRET){
+        overlay.style.display = 'none';
+        showGreeting();
+        try{sessionStorage.setItem('20-10-unlocked','1');}catch(e){}
+      } else {
+        const box = document.querySelector('.passbox');
+        box.animate([
+          {transform:'translateX(0)'}, {transform:'translateX(-8px)'}, {transform:'translateX(8px)'}, {transform:'translateX(0)'}
+        ],{duration:320,iterations:1});
+        alert('Mật khẩu chưa đúng — thử lại nhé!');
+      }
+      return false;
+    }
+
+    try{
+      if(sessionStorage.getItem('20-10-unlocked') === '1'){
+        overlay.style.display = 'none';
+        showGreeting();
+      }
+    }catch(e){}
+  </script>
+</body>
+</html>
